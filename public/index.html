@@ -1,0 +1,112 @@
+2<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Техподдержка колледжа</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+
+  <body>
+    <header class="masthead">
+      <div class="bar">
+        <a class="brand" href="/">Техподдержка колледжа</a>
+        <div id="session" class="session" hidden>
+          <span id="account"></span
+          ><button id="signout" class="secondary">Выйти</button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <section id="auth" class="auth card" aria-labelledby="auth-title">
+        <h1 id="auth-title">Вход для сотрудников</h1>
+        <form id="auth-form">
+          <label id="name-field" hidden
+            >Имя<input name="name" autocomplete="name" maxlength="80"
+          /></label>
+          <label
+            >Email<input
+              required
+              name="email"
+              type="email"
+              autocomplete="email"
+          /></label>
+          <label
+            >Пароль<input
+              required
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              maxlength="128"
+          /></label>
+          <button id="auth-submit">Войти</button>
+        </form>
+        <button id="auth-mode" class="link">Создать учётную запись</button>
+      </section>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <section id="desk" hidden>
+        <div class="page-head">
+          <div>
+            <h1 id="page-title">Обращения</h1>
+            <p id="summary" class="muted"></p>
+          </div>
+          <button id="new-ticket" hidden>Новое обращение</button>
+        </div>
+        <form id="filters" class="filters">
+          <label
+            >Статус<select name="status">
+              <option value="">Все статусы</option>
+            </select></label
+          >
+          <button type="button" id="refresh-tickets" class="secondary">
+            Обновить список
+          </button>
+        </form>
+        <div class="workspace">
+          <section class="card queue" aria-label="Список обращений">
+            <div class="queue-head">
+              <span>Обращение</span><span>Статус</span>
+            </div>
+            <div id="tickets"></div>
+            <footer class="pagination">
+              <button class="secondary" id="prev">Назад</button
+              ><span id="page"></span
+              ><button class="secondary" id="next">Далее</button>
+            </footer>
+          </section>
+          <section
+            id="detail"
+            class="card detail"
+            aria-label="Карточка обращения"
+          >
+            <p class="muted">Выберите обращение, чтобы открыть карточку.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+    <dialog id="ticket-dialog" aria-labelledby="ticket-dialog-title">
+      <form id="ticket-form">
+        <h2 id="ticket-dialog-title">Новое обращение</h2>
+        <label
+          >Заголовок<input required name="title" minlength="5" maxlength="120"
+        /></label>
+        <label>Категория<select required name="categoryId"></select></label>
+        <label
+          >Описание<textarea
+            required
+            name="description"
+            minlength="10"
+            maxlength="4000"
+            rows="4"
+          ></textarea>
+        </label>
+        <p id="ticket-form-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" id="cancel" class="secondary">Отмена</button
+          ><button>Отправить</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+node_modules/
+.env
+.pgadmin-local.txt
+*.log
+coverage/
+.local-helpdesk/
